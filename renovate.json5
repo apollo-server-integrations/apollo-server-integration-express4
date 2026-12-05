@@ -14,7 +14,7 @@
     // versions we support.
     {
       matchPackageNames: ["@types/node"],
-      allowedVersions: "20.x",
+      allowedVersions: "22.x",
     },
     // This is the Express 4 integration. We have a whole other package for Express 5.
     {
