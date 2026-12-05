@@ -8,8 +8,9 @@ import express, { json } from 'express';
 import http from 'http';
 import { expressMiddleware } from '..';
 import { urlForHttpServer } from './utils';
+import * as jestGlobals from '@jest/globals';
 
-defineIntegrationTestSuite(async function (
+async function createServer(
   serverOptions: ApolloServerOptions<BaseContext>,
   testOptions?: CreateServerForIntegrationTestsOptions,
 ) {
@@ -37,4 +38,6 @@ defineIntegrationTestSuite(async function (
     httpServer.listen({ port: 0 }, resolve);
   });
   return { server, url: urlForHttpServer(httpServer) };
-});
+}
+
+defineIntegrationTestSuite(jestGlobals, createServer);
