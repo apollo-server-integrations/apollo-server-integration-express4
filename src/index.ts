@@ -45,7 +45,8 @@ export function expressMiddleware<TContext extends BaseContext>(
   const context: ContextFunction<[ExpressContextFunctionArgument], TContext> =
     options?.context ?? defaultContext;
 
-  return (req, res, next) => {
+  // Return the middleware as a named function for observability.
+  return function apolloServerMiddleware(req, res, next) {
     if (!req.body) {
       // The json body-parser *always* sets req.body to {} if it's unset (even
       // if the Content-Type doesn't match), so if it isn't set, you probably
@@ -72,11 +73,21 @@ export function expressMiddleware<TContext extends BaseContext>(
       }
     }
 
+    // If the client goes away before we finish writing the response, tell
+    // Apollo Server so that execution can stop early.
+    const abortController = new AbortController();
+    res.once('close', () => {
+      if (!res.writableFinished) {
+        abortController.abort();
+      }
+    });
+
     const httpGraphQLRequest: HTTPGraphQLRequest = {
       method: req.method.toUpperCase(),
       headers,
       search: urlParse(req.url).search ?? '',
       body: req.body,
+      signal: abortController.signal,
     };
 
     server
