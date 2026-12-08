@@ -1,5 +1,17 @@
 # @as-integrations/express4
 
+## 2.0.0-alpha.0
+
+### Major Changes
+
+- [#41](https://github.com/apollo-server-integrations/apollo-server-integration-express4/pull/41) [`3058e68`](https://github.com/apollo-server-integrations/apollo-server-integration-express4/commit/3058e686a5bde910ce0ff969f16a867e86b611e9) Thanks [@glasser](https://github.com/glasser)! - This package now requires Apollo Server v6 and Node.js v22.18 or later. Like Apollo Server, it is supported only on versions of Node.js in Active or Maintenance LTS, and a minor release may drop support for a Node.js major version once it reaches end-of-life. Stay on v1 of this package to use Apollo Server v4 or v5.
+  
+  This package supports the new Apollo Server v6 `AbortSignal` feature: GraphQL execution can stop early if the HTTP client disconnects.
+
+### Patch Changes
+
+- [#41](https://github.com/apollo-server-integrations/apollo-server-integration-express4/pull/41) [`3058e68`](https://github.com/apollo-server-integrations/apollo-server-integration-express4/commit/3058e686a5bde910ce0ff969f16a867e86b611e9) Thanks [@glasser](https://github.com/glasser)! - The middleware function is now a named function, for improved stack traces and other observability.
+
 ## 1.1.2
 
 ### Patch Changes
