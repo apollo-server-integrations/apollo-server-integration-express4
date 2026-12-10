@@ -1,6 +1,6 @@
 # @as-integrations/express4
 
-## 2.0.0-alpha.0
+## 2.0.0
 
 ### Major Changes
 
